@@ -14,14 +14,14 @@ import java.util.ArrayList;
 
 public class TodoAdapter extends BaseAdapter {
 
-    private Activity activity;//레이아웃 형태를 가져와서 화면 컨텍스트로 쓰기 위해 보관하는 참조
-    private ArrayList<Todo> todoList;// 할일 객체들의 목록
+    private Activity activity; //레이아웃 형태를 가져와서 화면 컨텍스트로 쓰기 위해 보관하는 참조
+    private ArrayList<Todo> todoList; //할일 객체들의 목록
 
     //버튼 이벤트를 MainActivity에 전달하기 위한 인터페이스
     public interface TodoListener {
-        void onEdit(Todo todo);//수정
-        void onDelete(Todo todo);//삭제
-        void onComplete(Todo todo, boolean completed);//완료 체크 변경
+        void onEdit(Todo todo); //수정
+        void onDelete(Todo todo); //삭제
+        void onComplete(Todo todo, boolean completed); //완료 체크 변경
     }
 
     private TodoListener listener;
@@ -50,17 +50,16 @@ public class TodoAdapter extends BaseAdapter {
         return todoList.get(position).getId();
     }
 
-    //각 행화면 구성 및 이벤트 연결->실제 화면에 표시될 행을 만들어주는 메소드
+    //각 행화면 구성 및 이벤트 연결->실제 화면에 표시될 행을 만들어주는 메서드
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
 
         View view = convertView;
 
-        if(view == null) {//사용할 view가 없으면 새 view 만들기
+        if(view == null) { // 사용할 view가 없으면 새 view 만들기
             LayoutInflater inflater = activity.getLayoutInflater();
 
-            view = inflater.inflate(R.layout.item_todo, parent, false);
-
+            view = inflater.inflate(R.layout.item_todo,parent,false);
         }
 
         //현재 위치의 Todo 객체 가져오기
@@ -79,11 +78,11 @@ public class TodoAdapter extends BaseAdapter {
         txtTodo.setText(todo.getTitle());
 
         //체크박스 상태 표시
-        chkComplete.setOnCheckedChangeListener(null);//체크박스 리스너를 null로 비우기
-        chkComplete.setChecked(todo.isCompleted());//체크박스 상태에 따라 true, false를 표시
+        chkComplete.setOnCheckedChangeListener(null); //체크박스 리스너를 null로 비우기
+        chkComplete.setChecked(todo.isCompleted()); //체크박스 상태에 따라 true, false 를 표시
 
         //완료된 할 일은 취소선 표시
-        if(todo.isCompleted()) {
+        if (todo.isCompleted()) {
             txtTodo.setPaintFlags(
                     txtTodo.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG
             );
@@ -93,30 +92,31 @@ public class TodoAdapter extends BaseAdapter {
             );
         }
 
-        //완료 상태 변경 -> 사용자가 체크박스를 누를때마다 변경 사실을 알림
+        //완료 상태 변경 -> 사용자가 체크박스를 누를 때 마다 변경 사실을 알림
         chkComplete.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> {
                     if (listener != null) {
                         listener.onComplete(todo, isChecked);
                     }
                 }
-         );
+        );
 
         //수정 버튼
-        btnEdit.setOnClickListener(v -> {
-            if(listener != null) {
-                listener.onEdit(todo);
-            }
-        });
+        btnEdit.setOnClickListener(v-> {
+                    if(listener !=null) {
+                        listener.onEdit(todo);
+                    }
+                }
+        );
 
-        //삭제버튼
-        btnDelete.setOnClickListener(v -> {
-            if(listener != null) {
-                listener.onDelete(todo);
-            }
-        });
+        //삭제 버튼
+        btnDelete.setOnClickListener(v-> {
+                    if(listener !=null) {
+                        listener.onDelete(todo);
+                    }
+                }
+        );
 
         return view;
-
     }
 }

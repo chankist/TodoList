@@ -11,16 +11,15 @@ import java.util.ArrayList;
 public class TodoDatabase extends SQLiteOpenHelper {
 
     //데이터베이스 정보
-    private static final String DB_NAME = "todoList.db";
+    private static final String DB_NAME = "todolist.db";
 
-    private static final int DB_VERSION = 1;//테이블이 변경되면 숫자가 변경
+    private static final int DB_VERSION = 1; //테이블이 변경되면 숫자가 변경
 
     //테이블 이름
     private static final String TABLE_NAME = "todolist";
 
     public TodoDatabase(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
-
     }
 
     //데이터베이스 table 최초 생성
@@ -28,12 +27,12 @@ public class TodoDatabase extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase db) {
         String sql = "CREATE TABLE " + TABLE_NAME + "(" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "title TEXT NOT NULL," +
+                "title TEXT NOT NULL, " +
                 "completed INTEGER DEFAULT 0)";
-        db.execSQL(sql);//sql문 실행
+        db.execSQL(sql); //sql문 실행
     }
 
-    //데이터 베이스 변경 시
+    //데이터베이스 변경 시
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         String sql = "DROP TABLE IF EXISTS " + TABLE_NAME;
@@ -41,7 +40,7 @@ public class TodoDatabase extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    //할일 등록 메소드
+    //할일 등록 메서드
     public void insertTodo(String title) {
         SQLiteDatabase db = getWritableDatabase();
 
@@ -56,33 +55,32 @@ public class TodoDatabase extends SQLiteOpenHelper {
     }
 
     //할일 전체 조회
-    public ArrayList<Todo> getAllTodoList() {
-        ArrayList<Todo> todoList = new ArrayList<>();
+    public ArrayList<Todo> getAllTodolist() {
+        ArrayList<Todo> todlist = new ArrayList<>();
 
         SQLiteDatabase db = getReadableDatabase();
 
         Cursor cursor = db.rawQuery(
-                 "SELECT * FROM " + TABLE_NAME +
-                " ORDER BY id DESC", null
+                "SELECT * FROM " + TABLE_NAME +
+                        " ORDER BY id DESC", null
         );
         while (cursor.moveToNext()) {
             int id = cursor.getInt(cursor.getColumnIndexOrThrow("id"));
             String title = cursor.getString(cursor.getColumnIndexOrThrow("title"));
             boolean completed = cursor.getInt(
                     cursor.getColumnIndexOrThrow("completed")) == 1;
-            //1이면 true 저장, 0 이면 false가 저장
+            //1이면 true 저장, 0이면 false가 저장
 
             Todo todo = new Todo(id, title, completed);
-            todoList.add(todo);
-
+            todlist.add(todo);
         }
         cursor.close();
         db.close();
-        return todoList;
+        return todlist;
     }
 
     //할일 수정
-    public void updateTodo(Todo todo) {//인수 todo-> 수정할 todo
+    public void updateTodo(Todo todo) { //인수 todo-> 수정할 todo
         SQLiteDatabase db = getWritableDatabase();
 
         ContentValues values = new ContentValues();
@@ -102,17 +100,16 @@ public class TodoDatabase extends SQLiteOpenHelper {
     }
 
     //할일 삭제
-    public void deleteTodo(int id) {//인수 -> 삭제할 todo의 id
+    public void deleteTodo(int id) { //인수->삭제할 todo의 id
         SQLiteDatabase db = getWritableDatabase();
 
         db.delete(
                 TABLE_NAME,
                 "id = ?",
                 new String[]{
-                        String.valueOf(todo.getId())
+                        String.valueOf(id)
                 }
         );
         db.close();
     }
-
 }

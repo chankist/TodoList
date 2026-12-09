@@ -1,13 +1,11 @@
 package com.example.todolist;
 
-//할일 1개가 저장된 DTO
+//할 일 1개가 저장될 DTO
 public class Todo {
+    private int id; //할일 번호
+    private String title; //할일 내용
+    private boolean completed; //할일의 완료 여부
 
-    private int id;//할일 번호
-
-    private String title;//할일 내용
-
-    private boolean completed;//할일의 완료 여부
 
     public Todo() {
     }
