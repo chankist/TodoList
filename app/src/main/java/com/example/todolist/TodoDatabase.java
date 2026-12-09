@@ -110,7 +110,7 @@ public class TodoDatabase extends SQLiteOpenHelper {
                 values,
                 "id = ?",
                 new String[]{
-                        String.valueOf(todo.getId())
+                        String.valueOf(id)
                 }
         );
         db.close();
