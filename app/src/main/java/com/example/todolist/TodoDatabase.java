@@ -107,10 +107,9 @@ public class TodoDatabase extends SQLiteOpenHelper {
 
         db.delete(
                 TABLE_NAME,
-                values,
                 "id = ?",
                 new String[]{
-                        String.valueOf(id)
+                        String.valueOf(todo.getId())
                 }
         );
         db.close();
